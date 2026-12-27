@@ -1,0 +1,131 @@
+
+.tech-marquee {
+  position: relative;
+  width: 100%;
+  margin: 45px 0;
+  padding: 28px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden;
+  background: var(--color-bg);
+  border-top: 1px solid rgba(180, 255, 99, 0.12);
+  border-bottom: 1px solid rgba(180, 255, 99, 0.12);
+  z-index: 2;
+}
+
+.tech-marquee-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.tech-marquee-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.tech-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  gap: 18px;
+  padding: 4px 28px;
+  transform: translate3d(
+    calc(var(--scroll-x, 0px) + var(--drag-x, 0px)),
+    0,
+    0
+  );
+  will-change: transform;
+}
+
+/* Isolated marquee card styles */
+.marquee-card {
+  position: relative;
+  flex: 0 0 290px;
+  width: 290px;
+  height: 175px;
+  overflow: hidden;
+  border: 1px solid rgba(180, 255, 99, 0.2);
+  border-radius: 12px;
+  background: var(--color-bg-secondary);
+}
+
+.marquee-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+  pointer-events: none;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.marquee-card:hover img {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+.marquee-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(5, 5, 5, 0.85),
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+.marquee-card span {
+  position: absolute;
+  z-index: 1;
+  left: 18px;
+  bottom: 15px;
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .tech-marquee {
+    margin: 40px 0;
+    padding: 24px 0;
+  }
+
+  .marquee-card {
+    flex-basis: 260px;
+    width: 260px;
+    height: 155px;
+  }
+}
+
+@media (max-width: 600px) {
+  .tech-marquee {
+    margin: 30px 0;
+    padding: 20px 0;
+    gap: 12px;
+  }
+
+  .tech-marquee-track {
+    gap: 12px;
+    padding-inline: 18px;
+  }
+
+  .marquee-card {
+    flex-basis: 230px;
+    width: 230px;
+    height: 140px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee-track {
+    will-change: auto;
+  }
+}

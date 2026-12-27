@@ -1,0 +1,162 @@
+
+/* ========================================
+   GLOBAL RESET
+======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ========================================
+   HTML
+======================================== */
+
+html {
+  background: var(--color-bg);
+  scroll-behavior: smooth;
+}
+
+/* ========================================
+   BODY
+======================================== */
+
+body {
+  min-width: 320px;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-primary);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ========================================
+   FORM ELEMENTS
+======================================== */
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ========================================
+   MEDIA
+======================================== */
+
+img,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+/* ========================================
+   TEXT SELECTION
+======================================== */
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+/* ========================================
+   ROOT
+======================================== */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  overflow: clip;
+}
+
+/* ========================================
+   COMMON LAYOUT
+======================================== */
+
+.container {
+  width: min(100% - 2 * var(--page-padding), var(--container-width));
+  margin-inline: auto;
+}
+
+.section-padding {
+  padding-block: var(--section-spacing);
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ========================================
+   PORTFOLIO
+======================================== */
+
+.portfolio {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ========================================
+   HERO PLACEHOLDER
+======================================== */
+
+.hero-placeholder {
+  min-height: 100vh;
+  padding: 150px var(--page-padding) 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.hero-placeholder > p:first-child {
+  color: var(--color-accent);
+  font: 11px var(--font-mono);
+  letter-spacing: 0.12em;
+  margin-bottom: 30px;
+}
+
+.hero-placeholder h1 {
+  font-size: clamp(55px, 11vw, 155px);
+  font-weight: 700;
+  letter-spacing: -0.09em;
+  line-height: 0.95;
+}
+
+.hero-placeholder > p:last-child {
+  color: var(--color-text-secondary);
+  font: 11px var(--font-mono);
+  letter-spacing: 0.12em;
+  margin-top: 30px;
+}
