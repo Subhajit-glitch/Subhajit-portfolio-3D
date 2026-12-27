@@ -7,6 +7,8 @@ import { useGSAP } from '@gsap/react'
 import './sections/Hero/Hero.css'
 
 import Navbar from './components/layout/Navbar'
+import ScrollToTop from './components/common/ScrollToTop'
+
 import About from './sections/About/About'
 import TechMarquee from './components/common/TechMarquee'
 import Education from './sections/Education/Education'
@@ -72,7 +74,6 @@ function HomePage() {
             '-=0.55'
           )
 
-        // Subtle continuous avatar movement.
         gsap.to('.hero-avatar', {
           y: -12,
           duration: 3.5,
@@ -81,7 +82,6 @@ function HomePage() {
           ease: 'sine.inOut',
         })
 
-        // Small ambient rotation.
         gsap.to('.hero-orbit', {
           rotation: 360,
           duration: 35,
@@ -99,7 +99,6 @@ function HomePage() {
     <main className="portfolio" id="home">
       <Navbar />
 
-      {/* Hero Section */}
       <section
         className="hero"
         id="hero"
@@ -194,21 +193,13 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Homepage Sections */}
       <TechMarquee />
-
       <About />
-
       <Education />
-
       <Skills />
-
       <Experience />
-
       <Projects />
-
       <Achievements />
-
       <Contact />
     </main>
   )
@@ -216,16 +207,20 @@ function HomePage() {
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
+    <>
+      <ScrollToTop />
 
-      <Route
-        path="/projects/:projectSlug"
-        element={<ProjectDetails />}
-      />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
 
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+        <Route
+          path="/projects/:projectSlug"
+          element={<ProjectDetails />}
+        />
+
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </>
   )
 }
 

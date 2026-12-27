@@ -32,6 +32,10 @@ function Projects() {
       let wheelAccumulator = 0
       let wheelReset: ReturnType<typeof setTimeout>
 
+      let touchStartX = 0
+      let touchStartY = 0
+      let touchStarted = false
+
       // --------------------------------
       // Heading and section animations
       // --------------------------------
@@ -75,7 +79,6 @@ function Projects() {
             '-=0.5'
           )
 
-        // Project stack entrance
         gsap.fromTo(
           stack,
           {
@@ -95,7 +98,6 @@ function Projects() {
           }
         )
 
-        // Footer entrance
         gsap.from('.projects-footer', {
           y: 35,
           opacity: 0,
@@ -120,9 +122,9 @@ function Projects() {
           card.querySelector('.project-description'),
           card.querySelector('.project-technologies'),
           card.querySelector('.project-link'),
-          card.querySelector('.project-preview'),
         ].filter(Boolean) as HTMLElement[]
 
+        const preview = card.querySelector('.project-preview')
         const technologyTags = card.querySelectorAll(
           '.project-technologies span'
         )
@@ -130,50 +132,50 @@ function Projects() {
         gsap.fromTo(
           elements,
           {
-            y: 30,
+            y: 25,
             opacity: 0,
           },
           {
             y: 0,
             opacity: 1,
-            duration: 0.65,
-            stagger: 0.1,
+            duration: 0.6,
+            stagger: 0.08,
             ease: 'power3.out',
             overwrite: 'auto',
           }
         )
 
-        gsap.fromTo(
-          card.querySelector('.project-preview'),
-          {
-            scale: 0.92,
-            opacity: 0,
-          },
-          {
-            scale: 1,
-            opacity: 1,
-            duration: 0.85,
-            delay: 0.2,
-            ease: 'power3.out',
-            overwrite: 'auto',
-          }
-        )
+        if (preview) {
+          gsap.fromTo(
+            preview,
+            {
+              scale: 0.95,
+              opacity: 0,
+            },
+            {
+              scale: 1,
+              opacity: 1,
+              duration: 0.7,
+              delay: 0.15,
+              ease: 'power3.out',
+              overwrite: 'auto',
+            }
+          )
+        }
 
         gsap.fromTo(
           technologyTags,
           {
-            y: 12,
+            y: 10,
             opacity: 0,
-            scale: 0.9,
           },
           {
             y: 0,
             opacity: 1,
-            scale: 1,
-            duration: 0.4,
-            stagger: 0.06,
-            delay: 0.25,
-            ease: 'back.out(1.5)',
+            duration: 0.35,
+            stagger: 0.05,
+            delay: 0.2,
+            ease: 'power3.out',
             overwrite: 'auto',
           }
         )
@@ -204,7 +206,6 @@ function Projects() {
         }
       })
 
-      // Reveal the first card when the stack enters view.
       ScrollTrigger.create({
         trigger: stack,
         start: 'top 85%',
@@ -219,7 +220,7 @@ function Projects() {
       // --------------------------------
 
       const moveCard = (direction: number) => {
-        if (isAnimating) return
+        if (isAnimating || direction === 0) return
 
         isAnimating = true
 
@@ -242,10 +243,9 @@ function Projects() {
           zIndex: topLayer - 1,
         })
 
-        // Animate the incoming card content.
         revealCardContent(nextCard)
 
-        const timeline = gsap.timeline({
+        gsap.timeline({
           defaults: {
             duration: 0.85,
             ease: 'power2.inOut',
@@ -258,7 +258,6 @@ function Projects() {
               zIndex: currentIndex + 1,
             })
 
-            // Prepare outgoing content for its next appearance.
             gsap.set(
               currentCard.querySelectorAll(
                 '.project-card-top, .project-info h3, .project-description, .project-technologies, .project-link, .project-preview'
@@ -272,30 +271,28 @@ function Projects() {
             isAnimating = false
           },
         })
-
-        timeline.to(
-          currentCard,
-          {
-            yPercent: direction > 0 ? -110 : 110,
-            scale: 0.94,
-            opacity: 0.35,
-          },
-          0
-        )
-
-        timeline.to(
-          nextCard,
-          {
-            yPercent: 0,
-            scale: 1,
-            opacity: 1,
-          },
-          0
-        )
+          .to(
+            currentCard,
+            {
+              yPercent: direction > 0 ? -110 : 110,
+              scale: 0.94,
+              opacity: 0.35,
+            },
+            0
+          )
+          .to(
+            nextCard,
+            {
+              yPercent: 0,
+              scale: 1,
+              opacity: 1,
+            },
+            0
+          )
       }
 
       // --------------------------------
-      // Mouse wheel navigation
+      // Desktop mouse wheel navigation
       // --------------------------------
 
       const handleWheel = (event: WheelEvent) => {
@@ -311,23 +308,82 @@ function Projects() {
           wheelAccumulator = 0
         }, 140)
 
-        const threshold = 45
-
-        if (wheelAccumulator >= threshold) {
+        if (wheelAccumulator >= 45) {
           wheelAccumulator = 0
           moveCard(1)
-        } else if (wheelAccumulator <= -threshold) {
+        } else if (wheelAccumulator <= -45) {
           wheelAccumulator = 0
           moveCard(-1)
         }
+      }
+
+      // --------------------------------
+      // Mobile touch navigation
+      // --------------------------------
+
+      const handleTouchStart = (event: TouchEvent) => {
+        if (event.touches.length !== 1) {
+          touchStarted = false
+          return
+        }
+
+        touchStartX = event.touches[0].clientX
+        touchStartY = event.touches[0].clientY
+        touchStarted = true
+      }
+
+      const handleTouchEnd = (event: TouchEvent) => {
+        if (!touchStarted || isAnimating) return
+
+        touchStarted = false
+
+        const target = event.target
+
+        if (
+          target instanceof Element &&
+          target.closest('a, button')
+        ) {
+          return
+        }
+
+        const touch = event.changedTouches[0]
+
+        const deltaX = touch.clientX - touchStartX
+        const deltaY = touch.clientY - touchStartY
+
+        const horizontalSwipe = Math.abs(deltaX) > 50
+        const mostlyHorizontal =
+          Math.abs(deltaX) > Math.abs(deltaY) * 1.3
+
+        if (horizontalSwipe && mostlyHorizontal) {
+          moveCard(deltaX < 0 ? 1 : -1)
+        }
+      }
+
+      const handleTouchCancel = () => {
+        touchStarted = false
       }
 
       stack.addEventListener('wheel', handleWheel, {
         passive: false,
       })
 
+      stack.addEventListener('touchstart', handleTouchStart, {
+        passive: true,
+      })
+
+      stack.addEventListener('touchend', handleTouchEnd, {
+        passive: true,
+      })
+
+      stack.addEventListener('touchcancel', handleTouchCancel)
+
       return () => {
         stack.removeEventListener('wheel', handleWheel)
+        stack.removeEventListener('touchstart', handleTouchStart)
+        stack.removeEventListener('touchend', handleTouchEnd)
+        stack.removeEventListener('touchcancel', handleTouchCancel)
+
         clearTimeout(wheelReset)
         mm.revert()
       }
